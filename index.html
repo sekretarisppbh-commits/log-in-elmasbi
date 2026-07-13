@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login + Admin • Kelola Tombol User</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0b1120 0%, #1a2639 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* CARD LOGIN */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 48px;
+            padding: 2.8rem 2.5rem 2.5rem;
+            width: 100%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: 0.25s ease;
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 2.2rem;
+        }
+
+        .card-header i {
+            font-size: 2.6rem;
+            color: #7b8cff;
+            background: rgba(123, 140, 255, 0.12);
+            padding: 0.7rem;
+            border-radius: 22px;
+            margin-bottom: 0.6rem;
+            display: inline-block;
+        }
+
+        .card-header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #f0f4ff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header p {
+            color: #a6b9e0;
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+            opacity: 0.8;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin: 1.8rem 0 1.2rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #b3c6f0;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .input-group label i {
+            font-size: 0.9rem;
+            color: #5f73b5;
+            width: 1.2rem;
+        }
+
+        .input-group input {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 40px;
+            padding: 0.9rem 1.5rem;
+            font-size: 1rem;
+            color: #f0f6ff;
+            outline: none;
+            transition: all 0.2s ease;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.2);
+            width: 100%;
+        }
+
+        .input-group input::placeholder {
+            color: #5f73a3;
+            font-weight: 300;
+            opacity: 0.7;
+        }
+
+        .input-group input:focus {
+            border-color: #7b8cff;
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 0 0 3px rgba(123, 140, 255, 0.15), inset 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .input-group input.error-shake {
+            animation: shake 0.25s ease-in-out;
+            border-color: #ff6b7c;
+            box-shadow: 0 0 0 3px rgba(255, 80, 80, 0.15);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .btn-login {
+            background: linear-gradient(145deg, #6d7eff, #4f63d6);
+            border: none;
+            border-radius: 60px;
+            padding: 1rem 1.8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 0.8rem;
+            box-shadow: 0 8px 20px rgba(79, 99, 214, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-login:hover {
+            transform: scale(1.02);
+            background: linear-gradient(145deg, #7b8cff, #5a6ee8);
+            box-shadow: 0 12px 28px rgba(79, 99, 214, 0.35);
+        }
+
+        .btn-login:active {
+            transform: scale(0.97);
+        }
+
+        .btn-login.success {
+            background: linear-gradient(145deg, #2ecc71, #1ea85a) !important;
+        }
+
+        .error-message {
+            background: rgba(255, 80, 80, 0.08);
+            border: 1px solid rgba(255, 80, 80, 0.12);
+            border-radius: 40px;
+            padding: 0.5rem 1.2rem;
+            color: #ff8a96;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 0.2rem;
+            min-height: 2.8rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .error-message.hidden {
+            display: none;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            padding-top: 1.5rem;
+            font-size: 0.75rem;
+            color: #4b5d8f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-note i {
+            opacity: 0.4;
+        }
+
+        .footer-note span {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        /* ADMIN PANEL */
+        .admin-panel {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 2rem 2rem 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            display: none;
+            margin-bottom: 2rem;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .admin-header h2 {
+            color: #f0f4ff;
+            font-size: 1.4rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .admin-header h2 i {
+            color: #7b8cff;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-admin-action {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 40px;
+            padding: 0.5rem 1.2rem;
+            color: #b3c6f0;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-admin-action:hover {
+            background: rgba(255, 255, 255, 0.10);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-admin-action.success {
+            color: #5fcf8a;
+        }
+
+        .btn-admin-action.success:hover {
+            background: rgba(46, 204, 113, 0.12);
+            border-color: rgba(46, 204, 113, 0.15);
+        }
+
+        .btn-admin-action.warning {
+            color: #f1c40f;
+        }
+
+        .btn-admin-action.warning:hover {
+            background: rgba(241, 196, 15, 0.12);
+            border-color: rgba(241, 196, 15, 0.15);
+        }
+
+        .btn-admin-action.danger {
+            color: #ff6b7c;
+        }
+
+        .btn-admin-action.danger:hover {
+            background: rgba(255, 80, 80, 0.12);
+            border-color: rgba(255, 80, 80, 0.15);
+        }
+
+        .user-table-wrap {
+            overflow-x: auto;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            margin-bottom: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #dce6ff;
+            font-size: 0.9rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 0.9rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            color: #8ea2d4;
+            font-weight: 500;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 0.8rem 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            vertical-align: middle;
+        }
+
+        td .user-badge {
+            background: rgba(123, 140, 255, 0.10);
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            color: #7b8cff;
+            border: 1px solid rgba(123, 140, 255, 0.05);
+        }
+
+        .btn-icon {
+            background: transparent;
+            border: none;
+            color: #7a8fc0;
+            cursor: pointer;
+            padding: 0.3rem 0.6rem;
+            border-radius: 30px;
+            transition: all 0.15s;
+            font-size: 0.9rem;
+        }
+
+        .btn-icon:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #f0f4ff;
+        }
+
+        .btn-icon.danger:hover {
+            color: #ff6b7c;
+            background: rgba(255, 80, 80, 0.08);
+        }
+
+        .btn-icon.success:hover {
+            color: #5fcf8a;
+            background: rgba(46, 204, 113, 0.08);
+        }
+
+        .btn-icon.warning:hover {
+            color: #f1c40f;
+            background: rgba(241, 196, 15, 0.08);
+        }
+
+        .btn-icon.primary:hover {
+            color: #7b8cff;
+            background: rgba(123, 140, 255, 0.08);
+        }
+
+        .empty-row td {
+            text-align: center;
+            color: #5f73a3;
+            padding: 2rem;
+            font-style: italic;
+        }
+
+        /* USER PANEL */
+        .user-panel {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 2rem 2rem 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            display: none;
+        }
+
+        .user-panel.active {
+            display: block;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .panel-header h2 {
+            color: #f0f4ff;
+            font-size: 1.4rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .panel-header h2 i {
+            color: #7b8cff;
+        }
+
+        .panel-actions {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-panel-action {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 40px;
+            padding: 0.5rem 1.2rem;
+            color: #b3c6f0;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-panel-action:hover {
+            background: rgba(255, 255, 255, 0.10);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-panel-action.warning {
+            color: #f1c40f;
+        }
+
+        .btn-panel-action.warning:hover {
+            background: rgba(241, 196, 15, 0.12);
+            border-color: rgba(241, 196, 15, 0.15);
+        }
+
+        .btn-panel-action.danger {
+            color: #ff6b7c;
+        }
+
+        .btn-panel-action.danger:hover {
+            background: rgba(255, 80, 80, 0.12);
+            border-color: rgba(255, 80, 80, 0.15);
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .profile-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: rgba(123, 140, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #7b8cff;
+            border: 2px solid rgba(123, 140, 255, 0.08);
+            flex-shrink: 0;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .profile-info .profile-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #f0f4ff;
+        }
+
+        .profile-info .profile-detail {
+            font-size: 0.85rem;
+            color: #8ea2d4;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+        }
+
+        .profile-info .profile-detail span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .profile-info .profile-detail i {
+            font-size: 0.7rem;
+            color: #5f73b5;
+        }
+
+        /* TOMBOL DI PANEL USER - TANPA URL TAMPIL */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .link-button {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 1.2rem 1rem;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            color: #dce6ff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            min-height: 100px;
+        }
+
+        .link-button:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(123, 140, 255, 0.2);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .link-button:active {
+            transform: scale(0.96);
+        }
+
+        .link-button .link-icon {
+            font-size: 2rem;
+            color: #7b8cff;
+            opacity: 0.8;
+            transition: all 0.3s;
+        }
+
+        .link-button:hover .link-icon {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .link-button .link-title {
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .link-button .link-badge {
+            font-size: 0.6rem;
+            background: rgba(123, 140, 255, 0.08);
+            padding: 0.15rem 0.6rem;
+            border-radius: 30px;
+            color: #7b8cff;
+            margin-top: 0.1rem;
+        }
+
+        .no-links {
+            grid-column: 1/-1;
+            text-align: center;
+            color: #5f73a3;
+            padding: 2rem;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #1a2639;
+            border-radius: 32px;
+            padding: 2rem 2.2rem;
+            max-width: 520px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-box h3 {
+            color: #f0f4ff;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-weight: 500;
+        }
+
+        .modal-box h3 i {
+            color: #7b8cff;
+        }
+
+        .modal-box .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .modal-box .input-group input,
+        .modal-box .input-group select {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 40px;
+            padding: 0.8rem 1.2rem;
+            font-size: 0.95rem;
+            color: #f0f6ff;
+            outline: none;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+        .modal-box .input-group select option {
+            background: #1a2639;
+            color: #f0f6ff;
+        }
+
+        .modal-box .input-group input:focus,
+        .modal-box .input-group select:focus {
+            border-color: #7b8cff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+            justify-content: flex-end;
+        }
+
+        .modal-actions button {
+            padding: 0.6rem 1.6rem;
+            border-radius: 40px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 0.9rem;
+        }
+
+        .modal-actions .btn-cancel {
+            background: rgba(255, 255, 255, 0.04);
+            color: #a6b9e0;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .modal-actions .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .modal-actions .btn-submit {
+            background: linear-gradient(145deg, #6d7eff, #4f63d6);
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 99, 214, 0.2);
+        }
+
+        .modal-actions .btn-submit:hover {
+            transform: scale(1.02);
+        }
+
+        .modal-actions .btn-submit.warning {
+            background: linear-gradient(145deg, #f1c40f, #d4a800);
+            box-shadow: 0 4px 12px rgba(241, 196, 15, 0.2);
+        }
+
+        .modal-actions .btn-submit.danger {
+            background: linear-gradient(145deg, #ff6b7c, #e04a5a);
+            box-shadow: 0 4px 12px rgba(255, 80, 80, 0.2);
+        }
+
+        .success-message {
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.12);
+            border-radius: 40px;
+            padding: 0.5rem 1.2rem;
+            color: #5fcf8a;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 0.5rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .success-message.hidden {
+            display: none;
+        }
+
+        .btn-sm-icon {
+            background: transparent;
+            border: none;
+            color: #7a8fc0;
+            cursor: pointer;
+            padding: 0.2rem 0.4rem;
+            border-radius: 30px;
+            transition: all 0.15s;
+            font-size: 0.75rem;
+        }
+
+        .btn-sm-icon:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #f0f4ff;
+        }
+
+        .btn-sm-icon.danger:hover {
+            color: #ff6b7c;
+            background: rgba(255, 80, 80, 0.08);
+        }
+
+        .btn-sm-icon.success:hover {
+            color: #5fcf8a;
+            background: rgba(46, 204, 113, 0.08);
+        }
+
+        /* WELCOME ANIMATION */
+        .welcome-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(11, 17, 32, 0.92);
+            backdrop-filter: blur(16px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 2rem;
+            animation: fadeInWelcome 0.6s ease forwards;
+        }
+
+        .welcome-overlay.active {
+            display: flex;
+        }
+
+        .welcome-overlay .welcome-icon {
+            font-size: 5rem;
+            color: #7b8cff;
+            animation: welcomeBounce 1.2s ease infinite;
+        }
+
+        .welcome-overlay .welcome-text {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f0f4ff, #7b8cff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            animation: welcomeSlideUp 0.8s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .welcome-overlay .welcome-sub {
+            font-size: 1.2rem;
+            color: #a6b9e0;
+            animation: welcomeSlideUp 1s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+            animation-delay: 0.2s;
+            text-align: center;
+        }
+
+        .welcome-overlay .welcome-emoji {
+            font-size: 3rem;
+            animation: welcomeFloat 2.5s ease-in-out infinite;
+        }
+
+        @keyframes fadeInWelcome {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes welcomeBounce {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(-5deg); }
+            75% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        @keyframes welcomeSlideUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes welcomeFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .welcome-overlay .welcome-loader {
+            width: 200px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .welcome-overlay .welcome-loader .welcome-loader-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #7b8cff, #4f63d6);
+            border-radius: 10px;
+            animation: welcomeLoader 2.5s ease forwards;
+        }
+
+        @keyframes welcomeLoader {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .welcome-overlay .welcome-close-btn {
+            margin-top: 1rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 40px;
+            padding: 0.6rem 2rem;
+            color: #b3c6f0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            opacity: 0;
+            animation: welcomeSlideUp 1.2s ease forwards;
+            animation-delay: 0.4s;
+        }
+
+        .welcome-overlay .welcome-close-btn:hover {
+            background: rgba(255, 255, 255, 0.10);
+            transform: scale(1.02);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .card,
+            .user-panel,
+            .admin-panel {
+                padding: 1.5rem;
+            }
+            .profile-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 0.8rem;
+            }
+            .profile-avatar {
+                margin: 0 auto;
+            }
+            .profile-info .profile-detail {
+                justify-content: center;
+            }
+            .links-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .panel-header,
+            .admin-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .welcome-overlay .welcome-text {
+                font-size: 2rem;
+            }
+            .welcome-overlay .welcome-icon {
+                font-size: 3.5rem;
+            }
+            .welcome-overlay .welcome-sub {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- CARD LOGIN -->
+    <div class="card" id="loginCard">
+        <div class="card-header">
+            <i class="fas fa-user-lock"></i>
+            <h1>El Masbi</h1>
+            <p>Silahkan Log In</p>
+        </div>
+
+        <form id="loginForm" class="login-form">
+            <div class="input-group">
+                <label for="username"><i class="fas fa-user"></i> Username</label>
+                <input type="text" id="username" placeholder="username" required>
+            </div>
+            <div class="input-group">
+                <label for="password"><i class="fas fa-key"></i> Password</label>
+                <input type="password" id="password" placeholder="password" required>
+            </div>
+
+            <button type="submit" class="btn-login" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+
+            <div id="errorMessage" class="error-message hidden">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="errorText">Username atau password salah</span>
+            </div>
+        </form>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2><i class="fas fa-crown"></i> Panel Admin</h2>
+            <div class="admin-actions">
+                <button class="btn-admin-action warning" id="btnChangeMyPassword"><i class="fas fa-key"></i> Ubah Password</button>
+                <button class="btn-admin-action success" id="btnAddUser"><i class="fas fa-user-plus"></i> Tambah User</button>
+                <button class="btn-admin-action" id="btnLogoutAdmin"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+
+        <!-- Daftar User -->
+        <div class="user-table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Nama</th>
+                        <th>Password</th>
+                        <th style="text-align: center;">Jumlah Tombol</th>
+                        <th style="text-align: right;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody">
+                    <!-- akan diisi oleh JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Manajemen Tombol untuk User tertentu -->
+        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.04);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+                <div style="color: #8ea2d4; font-size: 0.9rem; display: flex; align-items: center; gap: 0.6rem;">
+                    <i class="fas fa-link"></i>
+                    <span>Kelola Tombol untuk User:</span>
+                    <select id="userSelectForLinks" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 40px; padding: 0.4rem 1rem; color: #f0f6ff; outline: none; cursor: pointer;">
+                        <!-- diisi oleh JS -->
+                    </select>
+                </div>
+                <button class="btn-admin-action success" id="btnAddLink"><i class="fas fa-plus"></i> Tambah Tombol</button>
+            </div>
+
+            <div class="user-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Label</th>
+                            <th>URL</th>
+                            <th style="text-align: right;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="linksTableBody">
+                        <!-- akan diisi oleh JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- USER PANEL -->
+    <div class="user-panel" id="userPanel">
+        <div class="panel-header">
+            <h2><i class="fas fa-user-circle"></i> <span id="panelTitle">Panel User</span></h2>
+            <div class="panel-actions">
+                <button class="btn-panel-action warning" id="btnChangePass"><i class="fas fa-key"></i> Ubah Password</button>
+                <button class="btn-panel-action danger" id="btnLogout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="profile-card" id="profileCard">
+            <div class="profile-avatar" id="profileAvatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="profile-info">
+                <div class="profile-name" id="profileName">Nama User</div>
+                <div class="profile-detail">
+                    <span><i class="fas fa-user-tag"></i> <span id="profileUsername">username</span></span>
+                    <span><i class="fas fa-key"></i> <span id="profilePassword">••••••</span></span>
+                    <span><i class="fas fa-hashtag"></i> ID: <span id="profileId">#1</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Links Grid -->
+        <div class="links-grid" id="linksGrid">
+            <!-- akan diisi oleh JS dengan tombol -->
+        </div>
+    </div>
+</div>
+
+<!-- WELCOME OVERLAY -->
+<div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-icon">
+        <i class="fas fa-star"></i>
+    </div>
+    <div class="welcome-emoji">🎉</div>
+    <div class="welcome-text" id="welcomeText">Selamat Datang!</div>
+    <div class="welcome-sub" id="welcomeSub">Halo, <span id="welcomeName">User</span>!</div>
+    <div class="welcome-loader">
+        <div class="welcome-loader-bar"></div>
+    </div>
+    <button class="welcome-close-btn" id="welcomeCloseBtn">
+        <i class="fas fa-arrow-right"></i> Lanjutkan
+    </button>
+</div>
+
+<!-- MODAL TAMBAH / EDIT USER -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+        <h3 id="modalTitle"><i class="fas fa-user-plus"></i> Tambah User</h3>
+        <form id="modalForm">
+            <div class="input-group">
+                <label for="modalUsername" style="color:#b3c6f0; font-size:0.8rem;">Username</label>
+                <input type="text" id="modalUsername" placeholder="contoh: user4" required>
+            </div>
+            <div class="input-group">
+                <label for="modalName" style="color:#b3c6f0; font-size:0.8rem;">Nama</label>
+                <input type="text" id="modalName" placeholder="Nama lengkap user" required>
+            </div>
+            <div class="input-group">
+                <label for="modalPassword" style="color:#b3c6f0; font-size:0.8rem;">Password</label>
+                <input type="text" id="modalPassword" placeholder="password" required>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" id="modalCancel">Batal</button>
+                <button type="submit" class="btn-submit" id="modalSubmit">Simpan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL TAMBAH / EDIT LINK -->
+<div class="modal-overlay" id="linkModalOverlay">
+    <div class="modal-box">
+        <h3 id="linkModalTitle"><i class="fas fa-link"></i> Tambah Tombol</h3>
+        <form id="linkModalForm">
+            <div class="input-group">
+                <label for="linkModalLabel" style="color:#b3c6f0; font-size:0.8rem;">Label Tombol</label>
+                <input type="text" id="linkModalLabel" placeholder="Contoh: YouTube" required>
+            </div>
+            <div class="input-group">
+                <label for="linkModalUrl" style="color:#b3c6f0; font-size:0.8rem;">URL</label>
+                <input type="url" id="linkModalUrl" placeholder="https://example.com" required>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" id="linkModalCancel">Batal</button>
+                <button type="submit" class="btn-submit" id="linkModalSubmit">Simpan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL UBAH PASSWORD -->
+<div class="modal-overlay" id="changePassModal">
+    <div class="modal-box">
+        <h3 id="changePassTitle"><i class="fas fa-key"></i> Ubah Password</h3>
+        <form id="changePassForm">
+            <div class="input-group">
+                <label for="oldPassword" style="color:#b3c6f0; font-size:0.8rem;">Password Lama</label>
+                <input type="password" id="oldPassword" placeholder="Masukkan password lama" required>
+            </div>
+            <div class="input-group">
+                <label for="newPassword" style="color:#b3c6f0; font-size:0.8rem;">Password Baru</label>
+                <input type="password" id="newPassword" placeholder="Masukkan password baru" required>
+            </div>
+            <div class="input-group">
+                <label for="confirmPassword" style="color:#b3c6f0; font-size:0.8rem;">Konfirmasi Password Baru</label>
+                <input type="password" id="confirmPassword" placeholder="Konfirmasi password baru" required>
+            </div>
+            <div id="changePassError" class="error-message hidden" style="margin-top:0.5rem;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="changePassErrorText">Error</span>
+            </div>
+            <div id="changePassSuccess" class="success-message hidden" style="margin-top:0.5rem;">
+                <i class="fas fa-check-circle"></i>
+                <span id="changePassSuccessText">Password berhasil diubah</span>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" id="changePassCancel">Batal</button>
+                <button type="submit" class="btn-submit warning" id="changePassSubmit">Ubah Password</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Firebase SDK -->
+<script type="module">
+    // Import Firebase SDK
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getDatabase, ref, set, get, child, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+
+    // Firebase Config
+    const firebaseConfig = {
+        apiKey: "AIzaSyDSwtbq3iU6fjjIdScIuRDnCd9opK13dlk",
+        authDomain: "ponpes-4d88e.firebaseapp.com",
+        databaseURL: "https://ponpes-4d88e-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "ponpes-4d88e",
+        storageBucket: "ponpes-4d88e.firebasestorage.app",
+        messagingSenderId: "465622368738",
+        appId: "1:465622368738:web:2611be558ba1d7967e79bb",
+        measurementId: "G-0WJYZ49BVF"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const database = getDatabase(app);
+
+    // ========== GLOBAL STATE ==========
+    let users = [];
+    let isAdminLoggedIn = false;
+    let currentUser = null;
+    let selectedUserForLinks = null;
+    let editingUserId = null;
+    let editingLinkId = null;
+    let welcomeTimeout = null;
+
+    // Admin credentials (default)
+    const ADMIN = { username: 'admin', password: 'admin123' };
+
+    // DOM Elements
+    const loginForm = document.getElementById('loginForm');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const errorDiv = document.getElementById('errorMessage');
+    const errorText = document.getElementById('errorText');
+    const loginCard = document.getElementById('loginCard');
+    const adminPanel = document.getElementById('adminPanel');
+    const userPanel = document.getElementById('userPanel');
+    const userTableBody = document.getElementById('userTableBody');
+    const linksTableBody = document.getElementById('linksTableBody');
+    const userSelectForLinks = document.getElementById('userSelectForLinks');
+    const btnAddUser = document.getElementById('btnAddUser');
+    const btnAddLink = document.getElementById('btnAddLink');
+    const btnLogoutAdmin = document.getElementById('btnLogoutAdmin');
+    const btnChangeMyPassword = document.getElementById('btnChangeMyPassword');
+
+    // Welcome Elements
+    const welcomeOverlay = document.getElementById('welcomeOverlay');
+    const welcomeText = document.getElementById('welcomeText');
+    const welcomeName = document.getElementById('welcomeName');
+    const welcomeSub = document.getElementById('welcomeSub');
+    const welcomeCloseBtn = document.getElementById('welcomeCloseBtn');
+
+    // User Panel Elements
+    const panelTitle = document.getElementById('panelTitle');
+    const profileName = document.getElementById('profileName');
+    const profileUsername = document.getElementById('profileUsername');
+    const profilePassword = document.getElementById('profilePassword');
+    const profileId = document.getElementById('profileId');
+    const profileAvatar = document.getElementById('profileAvatar');
+    const linksGrid = document.getElementById('linksGrid');
+    const btnLogout = document.getElementById('btnLogout');
+    const btnChangePass = document.getElementById('btnChangePass');
+
+    // Modal User
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalForm = document.getElementById('modalForm');
+    const modalUsername = document.getElementById('modalUsername');
+    const modalName = document.getElementById('modalName');
+    const modalPassword = document.getElementById('modalPassword');
+    const modalCancel = document.getElementById('modalCancel');
+    const modalSubmit = document.getElementById('modalSubmit');
+
+    // Modal Link
+    const linkModalOverlay = document.getElementById('linkModalOverlay');
+    const linkModalTitle = document.getElementById('linkModalTitle');
+    const linkModalForm = document.getElementById('linkModalForm');
+    const linkModalLabel = document.getElementById('linkModalLabel');
+    const linkModalUrl = document.getElementById('linkModalUrl');
+    const linkModalCancel = document.getElementById('linkModalCancel');
+    const linkModalSubmit = document.getElementById('linkModalSubmit');
+
+    // Modal Change Password
+    const changePassModal = document.getElementById('changePassModal');
+    const changePassForm = document.getElementById('changePassForm');
+    const oldPassword = document.getElementById('oldPassword');
+    const newPassword = document.getElementById('newPassword');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const changePassCancel = document.getElementById('changePassCancel');
+    const changePassSubmit = document.getElementById('changePassSubmit');
+    const changePassError = document.getElementById('changePassError');
+    const changePassErrorText = document.getElementById('changePassErrorText');
+    const changePassSuccess = document.getElementById('changePassSuccess');
+    const changePassSuccessText = document.getElementById('changePassSuccessText');
+    const changePassTitle = document.getElementById('changePassTitle');
+
+    // ========== FIREBASE FUNCTIONS ==========
+    function loadDataFromFirebase() {
+        const dbRef = ref(database);
+        get(child(dbRef, 'users')).then((snapshot) => {
+            if (snapshot.exists()) {
+                const data = snapshot.val();
+                users = Object.keys(data).map(key => ({
+                    id: parseInt(key),
+                    ...data[key]
+                }));
+                // Sort users by id
+                users.sort((a, b) => a.id - b.id);
+                
+                // Get admin password
+                get(child(dbRef, 'admin')).then((adminSnap) => {
+                    if (adminSnap.exists()) {
+                        ADMIN.password = adminSnap.val().password || 'admin123';
+                    }
+                    renderAll();
+                }).catch((error) => {
+                    console.error("Error loading admin:", error);
+                    renderAll();
+                });
+            } else {
+                // Initialize with default data
+                initializeDefaultData();
+            }
+        }).catch((error) => {
+            console.error("Error loading data:", error);
+            // Use default data if Firebase fails
+            initializeDefaultData();
+        });
+    }
+
+    function initializeDefaultData() {
+        const defaultUsers = [
+            {
+                id: 1,
+                username: 'user1',
+                password: 'pass1',
+                name: 'User Satu',
+                links: [
+                    { id: 1, label: 'YouTube', url: 'https://www.youtube.com' },
+                    { id: 2, label: 'Google', url: 'https://www.google.com' }
+                ]
+            },
+            {
+                id: 2,
+                username: 'user2',
+                password: 'pass2',
+                name: 'User Dua',
+                links: [
+                    { id: 3, label: 'Facebook', url: 'https://www.facebook.com' },
+                    { id: 4, label: 'Twitter', url: 'https://www.twitter.com' }
+                ]
+            },
+            {
+                id: 3,
+                username: 'user3',
+                password: 'pass3',
+                name: 'User Tiga',
+                links: [
+                    { id: 5, label: 'Instagram', url: 'https://www.instagram.com' },
+                    { id: 6, label: 'TikTok', url: 'https://www.tiktok.com' }
+                ]
+            }
+        ];
+
+        users = defaultUsers;
+        
+        // Save to Firebase
+        const updates = {};
+        users.forEach(user => {
+            updates[`users/${user.id}`] = user;
+        });
+        updates['admin'] = { password: ADMIN.password };
+        
+        update(ref(database), updates).then(() => {
+            console.log('Default data saved to Firebase');
+            renderAll();
+        }).catch((error) => {
+            console.error("Error saving default data:", error);
+            renderAll();
+        });
+    }
+
+    function saveToFirebase() {
+        const updates = {};
+        users.forEach(user => {
+            updates[`users/${user.id}`] = user;
+        });
+        updates['admin'] = { password: ADMIN.password };
+        
+        return update(ref(database), updates);
+    }
+
+    // ========== UTILITY FUNCTIONS ==========
+    function showError(msg) {
+        errorText.textContent = msg;
+        errorDiv.classList.remove('hidden');
+        usernameInput.classList.add('error-shake');
+        passwordInput.classList.add('error-shake');
+        setTimeout(() => {
+            usernameInput.classList.remove('error-shake');
+            passwordInput.classList.remove('error-shake');
+        }, 400);
+    }
+
+    function hideError() {
+        errorDiv.classList.add('hidden');
+        usernameInput.classList.remove('error-shake');
+        passwordInput.classList.remove('error-shake');
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+        return String(text).replace(/[&<>"']/g, function(m) { return map[m]; });
+    }
+
+    function findUser(id) {
+        return users.find(u => u.id === id);
+    }
+
+    function findUserByUsername(username) {
+        return users.find(u => u.username.toLowerCase() === username.toLowerCase());
+    }
+
+    function getLinksForUser(userId) {
+        const user = findUser(userId);
+        return user ? user.links : [];
+    }
+
+    // ========== RENDER FUNCTIONS ==========
+    function renderAdminTable() {
+        if (!userTableBody) return;
+        if (users.length === 0) {
+            userTableBody.innerHTML = `<tr class="empty-row"><td colspan="5">Belum ada user. Tambahkan user baru.</td></tr>`;
+            return;
+        }
+        let html = '';
+        users.forEach(u => {
+            html += `
+                <tr>
+                    <td><span class="user-badge"><i class="fas fa-user"></i> ${escapeHtml(u.username)}</span></td>
+                    <td>${escapeHtml(u.name)}</td>
+                    <td>${escapeHtml(u.password)}</td>
+                    <td style="text-align: center;">${u.links ? u.links.length : 0}</td>
+                    <td style="text-align: right; white-space: nowrap;">
+                        <button class="btn-icon primary" onclick="window.editUser(${u.id})" title="Edit User"><i class="fas fa-user-edit"></i></button>
+                        <button class="btn-icon danger" onclick="window.deleteUser(${u.id})" title="Hapus User"><i class="fas fa-user-minus"></i></button>
+                    </td>
+                </tr>
+            `;
+        });
+        userTableBody.innerHTML = html;
+        populateUserSelect();
+    }
+
+    function renderLinksTable(userId) {
+        if (!linksTableBody) return;
+        const links = getLinksForUser(userId);
+        if (!links || links.length === 0) {
+            linksTableBody.innerHTML = `<tr class="empty-row"><td colspan="3">Belum ada tombol untuk user ini. Tambahkan tombol baru.</td></tr>`;
+            return;
+        }
+        let html = '';
+        links.forEach(l => {
+            html += `
+                <tr>
+                    <td>${escapeHtml(l.label)}</td>
+                    <td><a href="${escapeHtml(l.url)}" target="_blank" style="color:#7b8cff; text-decoration:none; font-size:0.85rem;">${escapeHtml(l.url)}</a></td>
+                    <td style="text-align: right; white-space: nowrap;">
+                        <button class="btn-icon primary" onclick="window.editLink(${userId}, ${l.id})" title="Edit Tombol"><i class="fas fa-edit"></i></button>
+                        <button class="btn-icon danger" onclick="window.deleteLink(${userId}, ${l.id})" title="Hapus Tombol"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `;
+        });
+        linksTableBody.innerHTML = html;
+    }
+
+    function populateUserSelect() {
+        if (!userSelectForLinks) return;
+        const currentVal = userSelectForLinks.value;
+        userSelectForLinks.innerHTML = '';
+        users.forEach(u => {
+            const option = document.createElement('option');
+            option.value = u.id;
+            option.textContent = `${u.username} (${u.name})`;
+            userSelectForLinks.appendChild(option);
+        });
+        if (currentVal && users.some(u => u.id == currentVal)) {
+            userSelectForLinks.value = currentVal;
+        } else if (users.length > 0) {
+            userSelectForLinks.value = users[0].id;
+        }
+        selectedUserForLinks = parseInt(userSelectForLinks.value);
+        renderLinksTable(selectedUserForLinks);
+    }
+
+    function renderUserPanel(user) {
+        if (!user) return;
+
+        panelTitle.textContent = `Panel ${user.name}`;
+        profileName.textContent = user.name;
+        profileUsername.textContent = user.username;
+        profilePassword.textContent = '••••••';
+        profileId.textContent = `#${user.id}`;
+        profileAvatar.innerHTML = `<i class="fas fa-user"></i>`;
+
+        // Render links sebagai tombol
+        if (user.links && user.links.length > 0) {
+            let html = '';
+            user.links.forEach(link => {
+                html += `
+                    <a href="${escapeHtml(link.url)}" target="_blank" class="link-button" rel="noopener noreferrer" title="Buka ${escapeHtml(link.label)}">
+                        <div class="link-icon"><i class="fas fa-external-link-alt"></i></div>
+                        <div class="link-title">${escapeHtml(link.label)}</div>
+                        <span class="link-badge"><i class="fas fa-arrow-right"></i> Kunjungi</span>
+                    </a>
+                `;
+            });
+            linksGrid.innerHTML = html;
+        } else {
+            linksGrid.innerHTML = `
+                <div class="no-links">
+                    <i class="fas fa-info-circle"></i> Belum ada link tersedia
+                </div>
+            `;
+        }
+    }
+
+    function renderAll() {
+        renderAdminTable();
+        if (users.length > 0) {
+            selectedUserForLinks = users[0].id;
+            userSelectForLinks.value = users[0].id;
+            renderLinksTable(selectedUserForLinks);
+        }
+        if (currentUser) {
+            renderUserPanel(currentUser);
+        }
+    }
+
+    // ========== CRUD USER ==========
+    window.editUser = function(id) {
+        const user = findUser(id);
+        if (!user) return;
+        editingUserId = id;
+        modalTitle.innerHTML = '<i class="fas fa-user-edit"></i> Edit User';
+        modalSubmit.textContent = 'Update';
+        modalSubmit.className = 'btn-submit';
+        modalUsername.value = user.username;
+        modalName.value = user.name;
+        modalPassword.value = user.password;
+        modalOverlay.classList.add('active');
+    };
+
+    window.deleteUser = function(id) {
+        if (!confirm('Hapus user ini dan semua tombolnya?')) return;
+        users = users.filter(u => u.id !== id);
+        saveToFirebase().then(() => {
+            if (selectedUserForLinks === id) {
+                selectedUserForLinks = users.length > 0 ? users[0].id : null;
+            }
+            renderAll();
+            if (selectedUserForLinks) renderLinksTable(selectedUserForLinks);
+        }).catch((error) => {
+            console.error("Error deleting user:", error);
+            alert('Gagal menghapus user. Coba lagi.');
+        });
+    };
+
+    function addUser(username, name, password) {
+        const maxId = users.reduce((max, u) => Math.max(max, u.id), 0);
+        const newUser = {
+            id: maxId + 1,
+            username: username.trim(),
+            name: name.trim(),
+            password: password.trim(),
+            links: []
+        };
+        users.push(newUser);
+        saveToFirebase().then(() => {
+            renderAll();
+            selectedUserForLinks = newUser.id;
+            userSelectForLinks.value = newUser.id;
+            renderLinksTable(selectedUserForLinks);
+        }).catch((error) => {
+            console.error("Error adding user:", error);
+            alert('Gagal menambahkan user. Coba lagi.');
+        });
+    }
+
+    function updateUser(id, username, name, password) {
+        const user = findUser(id);
+        if (!user) return;
+        user.username = username.trim();
+        user.name = name.trim();
+        user.password = password.trim();
+        saveToFirebase().then(() => {
+            renderAll();
+            if (selectedUserForLinks === id) {
+                renderLinksTable(selectedUserForLinks);
+            }
+            if (currentUser && currentUser.id === id) {
+                currentUser = user;
+                renderUserPanel(currentUser);
+            }
+        }).catch((error) => {
+            console.error("Error updating user:", error);
+            alert('Gagal mengupdate user. Coba lagi.');
+        });
+    }
+
+    // ========== CRUD LINKS ==========
+    window.editLink = function(userId, linkId) {
+        const user = findUser(userId);
+        if (!user) return;
+        const link = user.links.find(l => l.id === linkId);
+        if (!link) return;
+        editingLinkId = linkId;
+        linkModalTitle.innerHTML = '<i class="fas fa-edit"></i> Edit Tombol';
+        linkModalSubmit.textContent = 'Update';
+        linkModalSubmit.className = 'btn-submit';
+        linkModalLabel.value = link.label;
+        linkModalUrl.value = link.url;
+        linkModalOverlay.dataset.userId = userId;
+        linkModalOverlay.classList.add('active');
+    };
+
+    window.deleteLink = function(userId, linkId) {
+        if (!confirm('Hapus tombol ini?')) return;
+        const user = findUser(userId);
+        if (!user) return;
+        user.links = user.links.filter(l => l.id !== linkId);
+        saveToFirebase().then(() => {
+            if (selectedUserForLinks === userId) {
+                renderLinksTable(userId);
+            }
+            if (currentUser && currentUser.id === userId) {
+                renderUserPanel(currentUser);
+            }
+        }).catch((error) => {
+            console.error("Error deleting link:", error);
+            alert('Gagal menghapus tombol. Coba lagi.');
+        });
+    };
+
+    function addLink(userId, label, url) {
+        const user = findUser(userId);
+        if (!user) return;
+        const maxLinkId = user.links.reduce((max, l) => Math.max(max, l.id), 0);
+        const newLink = {
+            id: maxLinkId + 1,
+            label: label.trim(),
+            url: url.trim()
+        };
+        user.links.push(newLink);
+        saveToFirebase().then(() => {
+            if (selectedUserForLinks === userId) {
+                renderLinksTable(userId);
+            }
+            if (currentUser && currentUser.id === userId) {
+                renderUserPanel(currentUser);
+            }
+        }).catch((error) => {
+            console.error("Error adding link:", error);
+            alert('Gagal menambahkan tombol. Coba lagi.');
+        });
+    }
+
+    function updateLink(userId, linkId, label, url) {
+        const user = findUser(userId);
+        if (!user) return;
+        const link = user.links.find(l => l.id === linkId);
+        if (!link) return;
+        link.label = label.trim();
+        link.url = url.trim();
+        saveToFirebase().then(() => {
+            if (selectedUserForLinks === userId) {
+                renderLinksTable(userId);
+            }
+            if (currentUser && currentUser.id === userId) {
+                renderUserPanel(currentUser);
+            }
+        }).catch((error) => {
+            console.error("Error updating link:", error);
+            alert('Gagal mengupdate tombol. Coba lagi.');
+        });
+    }
+
+    // ========== MODAL USER ==========
+    function openModalForAdd() {
+        editingUserId = null;
+        modalTitle.innerHTML = '<i class="fas fa-user-plus"></i> Tambah User';
+        modalSubmit.textContent = 'Simpan';
+        modalSubmit.className = 'btn-submit';
+        modalUsername.value = '';
+        modalName.value = '';
+        modalPassword.value = '';
+        modalOverlay.classList.add('active');
+    }
+
+    function closeModal() {
+        modalOverlay.classList.remove('active');
+        editingUserId = null;
+    }
+
+    modalCancel.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', function(e) {
+        if (e.target === modalOverlay) closeModal();
+    });
+
+    modalForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const username = modalUsername.value.trim();
+        const name = modalName.value.trim();
+        const password = modalPassword.value.trim();
+
+        if (!username || !name || !password) {
+            alert('Semua field harus diisi!');
+            return;
+        }
+
+        if (editingUserId !== null) {
+            const existing = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.id !== editingUserId);
+            if (existing) {
+                alert('Username sudah digunakan oleh user lain!');
+                return;
+            }
+            updateUser(editingUserId, username, name, password);
+        } else {
+            if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                alert('Username sudah ada!');
+                return;
+            }
+            addUser(username, name, password);
+        }
+        closeModal();
+    });
+
+    btnAddUser.addEventListener('click', openModalForAdd);
+
+    // ========== MODAL LINK ==========
+    function openLinkModalForAdd() {
+        const userId = parseInt(userSelectForLinks.value);
+        if (!userId) {
+            alert('Pilih user terlebih dahulu!');
+            return;
+        }
+        editingLinkId = null;
+        linkModalTitle.innerHTML = '<i class="fas fa-link"></i> Tambah Tombol';
+        linkModalSubmit.textContent = 'Simpan';
+        linkModalSubmit.className = 'btn-submit';
+        linkModalLabel.value = '';
+        linkModalUrl.value = '';
+        linkModalOverlay.dataset.userId = userId;
+        linkModalOverlay.classList.add('active');
+    }
+
+    function closeLinkModal() {
+        linkModalOverlay.classList.remove('active');
+        editingLinkId = null;
+    }
+
+    linkModalCancel.addEventListener('click', closeLinkModal);
+    linkModalOverlay.addEventListener('click', function(e) {
+        if (e.target === linkModalOverlay) closeLinkModal();
+    });
+
+    linkModalForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const userId = parseInt(linkModalOverlay.dataset.userId);
+        const label = linkModalLabel.value.trim();
+        const url = linkModalUrl.value.trim();
+
+        if (!label || !url) {
+            alert('Semua field harus diisi!');
+            return;
+        }
+
+        try {
+            new URL(url);
+        } catch (_) {
+            alert('URL tidak valid. Gunakan format: https://example.com');
+            return;
+        }
+
+        if (editingLinkId !== null) {
+            updateLink(userId, editingLinkId, label, url);
+        } else {
+            addLink(userId, label, url);
+        }
+        closeLinkModal();
+    });
+
+    btnAddLink.addEventListener('click', openLinkModalForAdd);
+
+    // ========== UBAH PASSWORD ==========
+    let currentLoggedInUser = null;
+
+    function openChangePassModal(title, username) {
+        changePassTitle.innerHTML = `<i class="fas fa-key"></i> ${title}`;
+        oldPassword.value = '';
+        newPassword.value = '';
+        confirmPassword.value = '';
+        changePassError.classList.add('hidden');
+        changePassSuccess.classList.add('hidden');
+        changePassModal.classList.add('active');
+        changePassForm.dataset.username = username;
+    }
+
+    function closeChangePassModal() {
+        changePassModal.classList.remove('active');
+        currentLoggedInUser = null;
+    }
+
+    changePassCancel.addEventListener('click', closeChangePassModal);
+    changePassModal.addEventListener('click', function(e) {
+        if (e.target === changePassModal) closeChangePassModal();
+    });
+
+    changePassForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const username = changePassForm.dataset.username;
+        const oldPass = oldPassword.value.trim();
+        const newPass = newPassword.value.trim();
+        const confirmPass = confirmPassword.value.trim();
+
+        changePassError.classList.add('hidden');
+        changePassSuccess.classList.add('hidden');
+
+        if (!oldPass || !newPass || !confirmPass) {
+            changePassErrorText.textContent = 'Semua field harus diisi!';
+            changePassError.classList.remove('hidden');
+            return;
+        }
+
+        if (newPass.length < 3) {
+            changePassErrorText.textContent = 'Password baru minimal 3 karakter!';
+            changePassError.classList.remove('hidden');
+            return;
+        }
+
+        if (newPass !== confirmPass) {
+            changePassErrorText.textContent = 'Password baru dan konfirmasi tidak cocok!';
+            changePassError.classList.remove('hidden');
+            return;
+        }
+
+        if (username === 'admin') {
+            if (oldPass !== ADMIN.password) {
+                changePassErrorText.textContent = 'Password lama salah!';
+                changePassError.classList.remove('hidden');
+                return;
+            }
+            ADMIN.password = newPass;
+            saveToFirebase().then(() => {
+                changePassSuccessText.textContent = 'Password admin berhasil diubah!';
+                changePassSuccess.classList.remove('hidden');
+                setTimeout(closeChangePassModal, 1500);
+            }).catch((error) => {
+                console.error("Error updating admin password:", error);
+                changePassErrorText.textContent = 'Gagal mengubah password. Coba lagi.';
+                changePassError.classList.remove('hidden');
+            });
+            return;
+        }
+
+        const user = findUserByUsername(username);
+        if (!user) {
+            changePassErrorText.textContent = 'User tidak ditemukan!';
+            changePassError.classList.remove('hidden');
+            return;
+        }
+
+        if (oldPass !== user.password) {
+            changePassErrorText.textContent = 'Password lama salah!';
+            changePassError.classList.remove('hidden');
+            return;
+        }
+
+        user.password = newPass;
+        saveToFirebase().then(() => {
+            renderAll();
+            if (currentUser && currentUser.username === username) {
+                currentUser.password = newPass;
+            }
+            changePassSuccessText.textContent = `Password untuk ${username} berhasil diubah!`;
+            changePassSuccess.classList.remove('hidden');
+            setTimeout(closeChangePassModal, 1500);
+        }).catch((error) => {
+            console.error("Error updating user password:", error);
+            changePassErrorText.textContent = 'Gagal mengubah password. Coba lagi.';
+            changePassError.classList.remove('hidden');
+        });
+    });
+
+    btnChangeMyPassword.addEventListener('click', function() {
+        currentLoggedInUser = 'admin';
+        openChangePassModal('Ubah Password Admin', 'admin');
+    });
+
+    btnChangePass.addEventListener('click', function() {
+        if (currentUser) {
+            currentLoggedInUser = currentUser.username;
+            openChangePassModal(`Ubah Password: ${currentUser.name}`, currentUser.username);
+        }
+    });
+
+    // ========== WELCOME FUNCTION ==========
+    function showWelcome(userName) {
+        welcomeName.textContent = userName;
+        welcomeText.textContent = 'Selamat Datang!';
+        welcomeSub.innerHTML = `Halo, <span id="welcomeName">${escapeHtml(userName)}</span>! Selamat bergabung kembali.`;
+        welcomeOverlay.classList.add('active');
+
+        if (welcomeTimeout) clearTimeout(welcomeTimeout);
+        welcomeTimeout = setTimeout(function() {
+            closeWelcome();
+        }, 3500);
+
+        welcomeCloseBtn.onclick = function() {
+            closeWelcome();
+        };
+
+        welcomeOverlay.onclick = function(e) {
+            if (e.target === welcomeOverlay) {
+                closeWelcome();
+            }
+        };
+    }
+
+    function closeWelcome() {
+        welcomeOverlay.classList.remove('active');
+        if (welcomeTimeout) {
+            clearTimeout(welcomeTimeout);
+            welcomeTimeout = null;
+        }
+    }
+
+    // ========== LOGIN ==========
+    loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        hideError();
+
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        if (!username || !password) {
+            showError('Username dan password harus diisi');
+            return;
+        }
+
+        // Cek admin
+        if (username === ADMIN.username && password === ADMIN.password) {
+            isAdminLoggedIn = true;
+            currentLoggedInUser = 'admin';
+            loginCard.style.display = 'none';
+            userPanel.classList.remove('active');
+            adminPanel.classList.add('active');
+            renderAll();
+            usernameInput.value = '';
+            passwordInput.value = '';
+            hideError();
+            showWelcome('Admin');
+            return;
+        }
+
+        // Cek user biasa
+        const found = findUserByUsername(username);
+        if (found && found.password === password) {
+            currentUser = found;
+            loginCard.style.display = 'none';
+            adminPanel.classList.remove('active');
+            userPanel.classList.add('active');
+            renderUserPanel(found);
+            usernameInput.value = '';
+            passwordInput.value = '';
+            hideError();
+
+            showWelcome(found.name);
+
+            const btn = document.getElementById('loginBtn');
+            const original = btn.innerHTML;
+            btn.innerHTML = `<i class="fas fa-check-circle"></i> Berhasil!`;
+            btn.className = 'btn-login success';
+            setTimeout(() => {
+                btn.innerHTML = original;
+                btn.className = 'btn-login';
+            }, 1500);
+        } else {
+            showError('Username atau password salah');
+        }
+    });
+
+    // ========== LOGOUT ==========
+    btnLogout.addEventListener('click', function() {
+        currentUser = null;
+        userPanel.classList.remove('active');
+        loginCard.style.display = 'block';
+        usernameInput.value = '';
+        passwordInput.value = '';
+        hideError();
+    });
+
+    btnLogoutAdmin.addEventListener('click', function() {
+        isAdminLoggedIn = false;
+        currentLoggedInUser = null;
+        adminPanel.classList.remove('active');
+        loginCard.style.display = 'block';
+        usernameInput.value = '';
+        passwordInput.value = '';
+        hideError();
+    });
+
+    // ========== KEYBOARD SHORTCUT ==========
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeModal();
+            closeLinkModal();
+            closeChangePassModal();
+            closeWelcome();
+        }
+    });
+
+    // ========== INIT ==========
+    console.log('🔥 Menghubungkan ke Firebase...');
+    loadDataFromFirebase();
+
+    console.log('✅ Panel user menampilkan tombol tanpa judul "Link Tujuan".');
+    console.log('📋 Admin: admin/admin123 | User: user1/pass1, user2/pass2, user3/pass3');
+    console.log('🎉 Ada animasi selamat datang saat login!');
+    console.log('💾 Data tersimpan di Firebase Realtime Database');
+</script>
+
+</body>
+</html>
